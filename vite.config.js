@@ -22,6 +22,11 @@ export default defineConfig(({ mode }) => {
     resolve: {
       extensions: ['.js', '.jsx'],
     },
+    css: {
+      modules: {
+        localsConvention: 'camelCaseOnly',
+      },
+    },
     server: {
       port: 8080,
       open: false,

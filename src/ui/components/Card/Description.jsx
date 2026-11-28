@@ -1,7 +1,9 @@
-import './Description.css';
+import style from './Description.module.css';
 
 export const Description = ({ children, lineClamp }) => (
-  <p className={`card-description ${lineClamp && `line-clamp-${lineClamp}`}`}>
+  <p
+    className={`${style.cardDescription} ${lineClamp && `line-clamp-${lineClamp}`}`}
+  >
     {children}
   </p>
 );

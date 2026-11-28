@@ -1,4 +1,4 @@
-import './Dropdown.css';
+import style from './Dropdown.module.css';
 import { useId, useRef } from 'react';
 import { Button } from '../Button/Button.jsx';
 import { usePopoverState } from '../../hooks/usePopoverState.js';
@@ -26,9 +26,9 @@ export const Dropdown = ({
   const { handleKeydown } = useKeyboardNavigation(options, handleSelectOption);
 
   return (
-    <div className={'dropdown'}>
+    <div className={style.dropdown}>
       <Button
-        className={`dropdown__toggle`}
+        className={style.dropdownToggle}
         type="button"
         popoverTarget={popoverId}
         aria-haspopup="listbox"
@@ -37,19 +37,19 @@ export const Dropdown = ({
       >
         {selectedOption ? selectedOption.label : placeholder}{' '}
         <span
-          className={`toggle__indicator ${isOpen && 'toggle__indicator--open'}`}
+          className={`${style.toggleIndicator} ${isOpen && style.toggleIndicatorOpen}`}
         ></span>
       </Button>
 
       <div
         popover="auto"
         ref={popoverElementRef}
-        className={`dropdown__menu`}
+        className={style.dropdownMenu}
         id={popoverId}
       >
         <ul
           role="listbox"
-          className="dropdown__menu-container"
+          className={style.dropdownMenuContainer}
           aria-label={ariaLabel}
           onKeyDown={handleKeydown}
         >
@@ -62,7 +62,7 @@ export const Dropdown = ({
                 role="option"
                 tabIndex={isSelected ? 0 : -1}
                 aria-selected={isSelected}
-                className={`dropdown__item ${isSelected ? 'dropdown__item--selected' : ''}`}
+                className={`${style.dropdownItem} ${isSelected && style.dropdownItemSelected}`}
                 key={option.value}
                 onClick={() => {
                   handleSelectOption(option);
