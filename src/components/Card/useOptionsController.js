@@ -57,9 +57,9 @@ const setSelectedOrCreateAndSetSelected = (createdOption) => ({
   createdOption,
 });
 
-export function useOptionsController({ options }) {
-  const optionsReducer = createReducer(optionsReducerHandlers);
+const optionsReducer = createReducer(optionsReducerHandlers);
 
+export function useOptionsController({ options }) {
   const [reducerValue, dispatch] = useReducer(optionsReducer, {
     initOptions: options,
     createdOptions: [],
