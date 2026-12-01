@@ -1,5 +1,3 @@
-import { useEffect, useEffectEvent } from 'react';
-
 const KEYS = {
   ARROW_DOWN: 'ArrowDown',
   ARROW_UP: 'ArrowUp',
@@ -8,13 +6,8 @@ const KEYS = {
   ENTER: 'Enter',
 };
 
-export function useKeyboardNavigation(
-  isOpen,
-  listBoxElementRef,
-  options,
-  onSelectOption
-) {
-  const handleKeydown = useEffectEvent((e) => {
+export function useKeyboardNavigation(options, onSelectOption) {
+  const handleKeydown = (e) => {
     const optionsElements = e.currentTarget.children;
 
     switch (e.key) {
@@ -47,24 +40,9 @@ export function useKeyboardNavigation(
         return;
     }
     e.preventDefault();
-  });
+  };
 
-  useEffect(() => {
-    if (!listBoxElementRef.current || !isOpen) {
-      return;
-    }
-
-    const abortController = new AbortController();
-    listBoxElementRef.current.addEventListener(
-      'keydown',
-      (e) => {
-        return handleKeydown(e);
-      },
-      { signal: abortController.signal }
-    );
-
-    return () => {
-      abortController.abort();
-    };
-  }, [isOpen, listBoxElementRef]);
+  return {
+    handleKeydown,
+  };
 }

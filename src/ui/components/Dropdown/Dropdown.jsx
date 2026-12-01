@@ -14,7 +14,6 @@ export const Dropdown = ({
   const popoverId = useId();
   const popoverElementRef = useRef(null);
   const triggerElementRef = useRef(null);
-  const listBoxElementRef = useRef(null);
 
   const isOpen = usePopoverState(popoverElementRef);
 
@@ -24,7 +23,7 @@ export const Dropdown = ({
     onChange(option);
   };
 
-  useKeyboardNavigation(isOpen, listBoxElementRef, options, handleSelectOption);
+  const { handleKeydown } = useKeyboardNavigation(options, handleSelectOption);
 
   return (
     <div className={'dropdown'}>
@@ -52,7 +51,7 @@ export const Dropdown = ({
           role="listbox"
           className="dropdown__menu-container"
           aria-label={ariaLabel}
-          ref={listBoxElementRef}
+          onKeyDown={handleKeydown}
         >
           {options.map((option) => {
             const isSelected = option.value === selectedOption?.value;
