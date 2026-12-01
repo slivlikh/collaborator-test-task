@@ -1,8 +1,10 @@
-import { Dropdown, Card as CardUI } from '../../ui/index.js';
-import { ButtonCounter } from './ButtonCounter.jsx';
-import { useOptionsController } from './useOptionsController.js';
+import { Dropdown, Card as CardUI } from '@/ui/index.ts';
+import { ButtonCounter } from './ButtonCounter.tsx';
+import { useOptionsController } from './useOptionsController';
+import { type CardProps } from './CardProps';
 
-export const Card = ({ title, description, options }) => {
+
+export const Card = ({ title, description, options }: CardProps) => {
   const {
     handleUpdateCounter,
     handleDropdownChange,

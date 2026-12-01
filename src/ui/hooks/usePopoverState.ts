@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type RefObject } from 'react';
 
-export function usePopoverState(popoverElementRef) {
+export function usePopoverState(popoverElementRef: RefObject<HTMLElement | null>): boolean {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {

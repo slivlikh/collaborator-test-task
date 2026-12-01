@@ -1,8 +1,18 @@
-import style from './Dropdown.module.css';
 import { useId, useRef } from 'react';
-import { Button } from '../Button/Button.jsx';
-import { usePopoverState } from '../../hooks/usePopoverState.js';
-import { useKeyboardNavigation } from './useKeyboardNavigation.js';
+import clsx from 'clsx';
+import style from './Dropdown.module.css';
+import { Button } from '../Button/Button.tsx';
+import { usePopoverState } from '../../hooks/usePopoverState.ts';
+import { useKeyboardNavigation } from './useKeyboardNavigation.ts';
+import type { Options, Option } from './types.ts';
+
+interface DropdownProps {
+  options: Options;
+  placeholder?: string;
+  ariaLabel?: string;
+  selectedOption?: Option;
+  onChange: (option: Option) => void;
+}
 
 export const Dropdown = ({
   options,
@@ -10,20 +20,20 @@ export const Dropdown = ({
   placeholder = 'Select',
   onChange,
   ariaLabel = '',
-}) => {
+}: DropdownProps) => {
   const popoverId = useId();
-  const popoverElementRef = useRef(null);
-  const triggerElementRef = useRef(null);
+  const popoverElementRef = useRef<HTMLDivElement>(null);
+  const triggerElementRef = useRef<HTMLButtonElement>(null);
 
   const isOpen = usePopoverState(popoverElementRef);
 
-  const handleSelectOption = (option) => {
+  const handleSelectOption = (option: Option) => {
     popoverElementRef.current?.hidePopover();
     triggerElementRef.current?.focus();
     onChange(option);
   };
 
-  const { handleKeydown } = useKeyboardNavigation(options, handleSelectOption);
+  const { handleKeyDown } = useKeyboardNavigation(options, handleSelectOption);
 
   return (
     <div className={style.dropdown}>
@@ -37,7 +47,10 @@ export const Dropdown = ({
       >
         {selectedOption ? selectedOption.label : placeholder}{' '}
         <span
-          className={`${style.toggleIndicator} ${isOpen && style.toggleIndicatorOpen}`}
+          className={clsx(
+            style.toggleIndicator,
+            isOpen && style.toggleIndicatorOpen
+          )}
         ></span>
       </Button>
 
@@ -51,7 +64,7 @@ export const Dropdown = ({
           role="listbox"
           className={style.dropdownMenuContainer}
           aria-label={ariaLabel}
-          onKeyDown={handleKeydown}
+          onKeyDown={handleKeyDown}
         >
           {options.map((option) => {
             const isSelected = option.value === selectedOption?.value;
@@ -62,7 +75,10 @@ export const Dropdown = ({
                 role="option"
                 tabIndex={isSelected ? 0 : -1}
                 aria-selected={isSelected}
-                className={`${style.dropdownItem} ${isSelected && style.dropdownItemSelected}`}
+                className={clsx(
+                  style.dropdownItem,
+                  isSelected && style.dropdownItemSelected
+                )}
                 key={option.value}
                 onClick={() => {
                   handleSelectOption(option);

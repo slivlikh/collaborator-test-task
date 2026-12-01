@@ -12,7 +12,7 @@ Small React 19 + webpack 5 app. Keep changes minimal and focused on the task at 
 ## Code style
 
 - 2-space indentation, single quotes, semicolons.
-- One component per file, PascalCase file name (`Dropdown.jsx`), default export.
+- One component per file, PascalCase file name (`Dropdown.tsx`), default export.
 - Destructure props in the function signature.
 - Inline arrow functions are fine for short event handlers; extract a named function once a handler grows past a few lines.
 - Prefer `const`; never use `var`.

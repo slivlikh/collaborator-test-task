@@ -1,7 +1,7 @@
-import { greeting } from './greeting.js';
-import { getAppName } from './config/index.js';
-import { Card } from './components/Card/index.js';
-import { Title } from './ui/index.js';
+import { greeting } from './greeting.ts';
+import { getAppName } from './config';
+import { Card } from '@/components/Card';
+import { Title } from '@/ui/index.ts';
 
 const appName = getAppName();
 
